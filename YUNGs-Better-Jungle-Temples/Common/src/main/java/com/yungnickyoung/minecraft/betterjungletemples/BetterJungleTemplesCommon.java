@@ -18,6 +18,7 @@ public class BetterJungleTemplesCommon {
     public static final ConfigModule CONFIG = new ConfigModule();
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Jungle-Temples v1.21.11-Fabric-4.1.2 (build 20261220-195357Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.betterjungletemples.module");
         Services.MODULES.loadModules();
 
