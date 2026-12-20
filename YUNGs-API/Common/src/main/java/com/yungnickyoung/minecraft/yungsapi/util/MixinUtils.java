@@ -71,7 +71,7 @@ public class MixinUtils {
         StructureManager structureManager = worldGenRegion.getLevel().structureManager();
 
         for (long reference : references) {
-            ChunkPos chunkPos = ChunkPos.unpack(reference);
+            ChunkPos chunkPos = new ChunkPos(reference);
             SectionPos structureStartSectionPos = SectionPos.of(chunkPos, worldGenRegion.getMinSectionY());
             if (!worldGenRegion.hasChunk(structureStartSectionPos.x(), structureStartSectionPos.z())) {
                 continue;

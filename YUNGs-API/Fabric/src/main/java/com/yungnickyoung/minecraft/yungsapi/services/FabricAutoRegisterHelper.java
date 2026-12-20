@@ -5,8 +5,8 @@ import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
 import com.yungnickyoung.minecraft.yungsapi.autoregister.AutoRegisterField;
 import com.yungnickyoung.minecraft.yungsapi.autoregister.AutoRegisterFieldRouter;
 import com.yungnickyoung.minecraft.yungsapi.module.*;
-import net.fabricmc.fabric.api.registry.CompostableRegistry;
-import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -104,11 +104,11 @@ public class FabricAutoRegisterHelper implements IAutoRegisterHelper {
 
     @Override
     public void registerBrewingRecipe(Holder<Potion> inputPotion, Supplier<Item> ingredient, Holder<Potion> outputPotion) {
-        FabricPotionBrewingBuilder.BUILD.register(builder -> builder.addMix(inputPotion, ingredient.get(), outputPotion));
+        FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> builder.addMix(inputPotion, ingredient.get(), outputPotion));
     }
 
     @Override
     public void addCompostableItem(Supplier<Item> ingredient, float compostChance) {
-        CompostableRegistry.INSTANCE.add(ingredient.get(), compostChance);
+        CompostingChanceRegistry.INSTANCE.add(ingredient.get(), compostChance);
     }
 }

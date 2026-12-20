@@ -6,6 +6,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -99,7 +100,7 @@ public class LocateReplacerImpl {
 
     private static HolderSet<Structure> toHolderSet(final HolderLookup.Provider registries, Either<ResourceKey<Structure>, TagKey<Structure>> key) {
         return key.map(rk -> registries.get(rk).map(HolderSet::direct).orElseGet(HolderSet::direct),
-                tk -> registries.get(tk).map(hs -> (HolderSet<Structure>) hs).orElseGet(HolderSet::direct));
+                tk -> registries.lookup(Registries.STRUCTURE).flatMap(lookup -> lookup.get(tk)).map(hs -> (HolderSet<Structure>) hs).orElseGet(HolderSet::direct));
     }
 
     private static <T> Optional<Either<ResourceKey<Structure>, TagKey<Structure>>> getReplacement(T vanilla, Map<T, Replacement> map) {

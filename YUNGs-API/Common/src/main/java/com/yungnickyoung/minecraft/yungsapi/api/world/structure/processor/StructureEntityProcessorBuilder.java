@@ -15,7 +15,7 @@ import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -185,7 +185,7 @@ public final class StructureEntityProcessorBuilder<F> implements App<StructureEn
      * @param <F>       the return type of the second StructureEntityProcessorBuilder
      */
     public static <F> StructureEntityProcessorBuilder<F> guard(final StructureEntityProcessorBuilder<?> first, StructureEntityProcessorBuilder<F> second) {
-        return create(instance -> instance.group(first).apply(instance, _ -> get(second)))
+        return create(instance -> instance.group(first).apply(instance, ignored -> get(second)))
                 .flatMapWithInput((vi, f) -> f.apply(vi));
     }
 
@@ -269,7 +269,7 @@ public final class StructureEntityProcessorBuilder<F> implements App<StructureEn
      * @param <F>   the type of the constant value
      */
     public static <F> StructureEntityProcessorBuilder<F> of(F f) {
-        return new StructureEntityProcessorBuilder<>(_ -> Optional.of(f));
+        return new StructureEntityProcessorBuilder<>(ignored -> Optional.of(f));
     }
 
     /**
@@ -330,7 +330,7 @@ public final class StructureEntityProcessorBuilder<F> implements App<StructureEn
                         processor(instance -> instance.group(
                                 extract(EntityEquipment.CODEC.fieldOf("equipment"))
                                         .map(eq -> eq.get(EquipmentSlot.HEAD).getItem())
-                        ).apply(instance, key -> (_, _, _, globalEntityInfo, structurePlaceSettings) -> {
+                        ).apply(instance, key -> (level, piecePos, localEntityInfo, globalEntityInfo, structurePlaceSettings) -> {
                             RandomSource random = structurePlaceSettings.getRandom(globalEntityInfo.blockPos);
                             var newEquipment = new EntityEquipment();
                             newEquipment.set(EquipmentSlot.FEET,  bootsMap.apply(key).apply(random).getDefaultInstance());
@@ -354,14 +354,14 @@ public final class StructureEntityProcessorBuilder<F> implements App<StructureEn
                 guard(
                         onlyIf(is(EntityType.ITEM_FRAME)),
                         processor(instance -> instance.group(
-                                extract(ItemStackTemplate.CODEC.fieldOf("Item"))
-                                        .map(ist -> map.apply(ist.item().value()))
+                                extract(ItemStack.CODEC.fieldOf("Item"))
+                                        .map(ist -> map.apply(ist.getItem()))
                                         .filter(i -> i != Items.AIR)
-                        ).apply(instance, lootFunc -> (_, _, _, globalEntityInfo, structurePlaceSettings) -> {
+                        ).apply(instance, lootFunc -> (level, piecePos, localEntityInfo, globalEntityInfo, structurePlaceSettings) -> {
                             RandomSource random = structurePlaceSettings.getRandom(globalEntityInfo.blockPos);
                             Item item = lootFunc.apply(random);
                             if (item == Items.AIR) {
-                                return _ -> {};
+                                return ignored -> {};
                             }
                             return valueOutput -> {
                                 valueOutput.child("Item").store("id", Identifier.CODEC, item.builtInRegistryHolder().key().identifier());
@@ -377,7 +377,7 @@ public final class StructureEntityProcessorBuilder<F> implements App<StructureEn
      * @return  the builder
      */
     public static StructureEntityProcessorBuilder<Processor> createBlockPosFixProcessor() {
-        return of((_, _, _, globalEntityInfo, _) -> valueOutput ->
+        return of((level, piecePos, localEntityInfo, globalEntityInfo, settings) -> valueOutput ->
                 valueOutput.store("block_pos", BlockPos.CODEC, globalEntityInfo.blockPos));
     }
 
@@ -386,7 +386,7 @@ public final class StructureEntityProcessorBuilder<F> implements App<StructureEn
      * @return  the builder
      */
     public static StructureEntityProcessorBuilder<Processor> createRandomItemStackRotationProcessor() {
-        return of((_, _, _, globalEntityInfo, structurePlaceSettings) -> {
+        return of((level, piecePos, localEntityInfo, globalEntityInfo, structurePlaceSettings) -> {
             RandomSource random = structurePlaceSettings.getRandom(globalEntityInfo.blockPos);
             int randomRotation = random.nextInt(8);
             return valueOutput -> valueOutput.putByte("ItemRotation", (byte) randomRotation);
