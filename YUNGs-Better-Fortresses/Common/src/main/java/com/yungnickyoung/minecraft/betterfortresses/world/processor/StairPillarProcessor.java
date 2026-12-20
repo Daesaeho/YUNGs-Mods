@@ -53,7 +53,7 @@ public class StairPillarProcessor extends StructureProcessor {
 
             // Begin generating offset pillar
             BlockPos.MutableBlockPos mutable = blockInfoGlobal.pos().mutable().move(facing);
-            if (levelReader instanceof WorldGenRegion worldGenRegion && !worldGenRegion.getCenter().equals(ChunkPos.containing(mutable))) {
+            if (levelReader instanceof WorldGenRegion worldGenRegion && !worldGenRegion.getCenter().equals(new ChunkPos(mutable))) {
                 return blockInfoGlobal;
             }
 

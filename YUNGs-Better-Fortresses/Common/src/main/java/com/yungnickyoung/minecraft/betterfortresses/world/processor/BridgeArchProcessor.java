@@ -116,13 +116,13 @@ public class BridgeArchProcessor extends StructureProcessor {
     }
 
     private void placeBlock(WorldGenRegion worldGenRegion, LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
-        if (worldGenRegion.getCenter().equals(ChunkPos.containing(blockPos))) {
+        if (worldGenRegion.getCenter().equals(new ChunkPos(blockPos))) {
             levelReader.getChunk(blockPos).setBlockState(blockPos, blockState);
         }
     }
 
     private void placeWallBlock(WorldGenRegion worldGenRegion, LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
-        if (worldGenRegion.getCenter().equals(ChunkPos.containing(blockPos))) {
+        if (worldGenRegion.getCenter().equals(new ChunkPos(blockPos))) {
             BlockPos.MutableBlockPos mutable = blockPos.mutable();
             mutable.move(Direction.NORTH);
             boolean north = levelReader.getChunk(mutable).getBlockState(mutable).isFaceSturdy(levelReader, mutable, Direction.SOUTH);
