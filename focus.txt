@@ -2,3 +2,10 @@ YUNGs-API
 YUNGs-Better-Dungeons
 YUNGs-Better-Mineshafts
 YUNGs-Better-Strongholds
+YUNGs-Better-Desert-Temples
+YUNGs-Better-Ocean-Monuments
+YUNGs-Better-Fortresses
+YUNGs-Better-Jungle-Temples
+YUNGs-Better-Witch-Huts
+YUNGs-Bridges
+YUNGs-Extras
