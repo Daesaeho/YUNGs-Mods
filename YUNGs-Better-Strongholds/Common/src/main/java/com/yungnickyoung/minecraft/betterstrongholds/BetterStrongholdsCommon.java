@@ -17,6 +17,7 @@ public class BetterStrongholdsCommon {
     public static final ConfigModule CONFIG = new ConfigModule();
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Strongholds v1.21.11-Fabric-6.1.2 (build 20261220-194320Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.betterstrongholds.module");
         Services.MODULES.loadModules();
 
