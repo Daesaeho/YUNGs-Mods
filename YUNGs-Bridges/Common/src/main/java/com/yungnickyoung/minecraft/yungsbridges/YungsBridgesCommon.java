@@ -10,6 +10,7 @@ public class YungsBridgesCommon {
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Bridges v1.21.11-Fabric-6.1.1 (build 20261220-195357Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.yungsbridges.module");
         Services.MODULES.loadModules();
     }

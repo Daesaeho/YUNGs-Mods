@@ -30,7 +30,7 @@ public class MultipleAttemptSingleRandomFeatureConfig implements FeatureConfigur
     }
 
     @Override
-    public Stream<Holder<ConfiguredFeature<?, ?>>> getSubFeatures() {
+    public Stream<ConfiguredFeature<?, ?>> getFeatures() {
         return this.getPlacedFeatures().stream().flatMap((placedFeatureSupplier) -> placedFeatureSupplier.value().getFeatures());
     }
 }
