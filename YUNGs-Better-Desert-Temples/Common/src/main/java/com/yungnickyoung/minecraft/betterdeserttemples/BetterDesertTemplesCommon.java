@@ -20,6 +20,7 @@ public class BetterDesertTemplesCommon {
     public static final boolean DEBUG_MODE = false;
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Desert-Temples v1.21.11-Fabric-5.1.2 (build 20261220-195357Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.betterdeserttemples.module");
         Services.MODULES.loadModules();
         LocateReplacer.register(BuiltinStructures.DESERT_PYRAMID,
