@@ -28,6 +28,7 @@ public class BetterMineshaftsCommon {
     public static final boolean DEBUG_LOG = false;
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Mineshafts v1.21.11-Fabric-6.1.2 (build 20261220-183615Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.bettermineshafts.module");
         Services.MODULES.loadModules();
 
