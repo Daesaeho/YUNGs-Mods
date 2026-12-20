@@ -33,7 +33,7 @@ public class WaterlogProcessor extends StructureProcessor {
                                                              StructurePlaceSettings structurePlacementData) {
         // Schedule fluid ticks for water blocks along chunk boundaries
         if (blockInfoGlobal.state().liquid() && blockInfoGlobal.pos().getY() < levelReader.getSeaLevel()) {
-            if (levelReader instanceof WorldGenRegion worldGenRegion && worldGenRegion.getCenter().equals(ChunkPos.containing(blockInfoGlobal.pos()))) {
+            if (levelReader instanceof WorldGenRegion worldGenRegion && worldGenRegion.getCenter().equals(new ChunkPos(blockInfoGlobal.pos()))) {
                 if (blockInfoGlobal.pos().getX() % 16 == 0 || blockInfoGlobal.pos().getX() % 16 == 15 || blockInfoGlobal.pos().getZ() % 16 == 0 || blockInfoGlobal.pos().getZ() % 16 == 15) {
                     levelReader.getChunk(blockInfoGlobal.pos()).markPosForPostprocessing(blockInfoGlobal.pos());
                 }

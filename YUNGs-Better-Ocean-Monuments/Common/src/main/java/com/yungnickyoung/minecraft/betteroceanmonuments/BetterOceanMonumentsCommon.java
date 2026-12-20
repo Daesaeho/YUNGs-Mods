@@ -18,6 +18,7 @@ public class BetterOceanMonumentsCommon {
     public static final ConfigModule CONFIG = new ConfigModule();
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Ocean-Monuments v1.21.11-Fabric-5.1.2 (build 20261220-195357Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.betteroceanmonuments.module");
         Services.MODULES.loadModules();
 
