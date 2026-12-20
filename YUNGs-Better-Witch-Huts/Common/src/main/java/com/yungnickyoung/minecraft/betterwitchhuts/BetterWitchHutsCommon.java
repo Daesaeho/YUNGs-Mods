@@ -17,6 +17,7 @@ public class BetterWitchHutsCommon {
     public static final ConfigModule CONFIG = new ConfigModule();
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Witch-Huts v1.21.11-Fabric-5.1.2 (build 20261220-195357Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.betterwitchhuts.module");
         Services.MODULES.loadModules();
 

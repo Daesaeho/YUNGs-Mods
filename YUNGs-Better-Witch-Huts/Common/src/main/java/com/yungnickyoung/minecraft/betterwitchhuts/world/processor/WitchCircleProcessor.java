@@ -50,7 +50,7 @@ public class WitchCircleProcessor extends StructureProcessor {
         } else if (blockInfoGlobal.state().getBlock() == Blocks.STONE_BRICK_STAIRS) {
             blockInfoGlobal = new StructureTemplate.StructureBlockInfo(blockInfoGlobal.pos(), STAIRS_RANDOMIZER.get(randomSource), blockInfoGlobal.nbt());
         } else if (blockInfoGlobal.state().getBlock() == Blocks.GRAY_STAINED_GLASS) {
-            if (levelReader instanceof WorldGenRegion worldGenRegion && !worldGenRegion.getCenter().equals(ChunkPos.containing(blockInfoGlobal.pos()))) {
+            if (levelReader instanceof WorldGenRegion worldGenRegion && !worldGenRegion.getCenter().equals(new ChunkPos(blockInfoGlobal.pos()))) {
                 return blockInfoGlobal;
             }
 
