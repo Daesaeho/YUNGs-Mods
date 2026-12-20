@@ -1,3 +1,4 @@
 YUNGs-API
 YUNGs-Better-Dungeons
 YUNGs-Better-Mineshafts
+YUNGs-Better-Strongholds
