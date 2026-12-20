@@ -253,12 +253,12 @@ public class SpiderDungeonBigTunnelPiece extends SpiderDungeonPiece {
             float zRadius = Mth.lerp(Mth.sin((float)(i) * (float) Math.PI / LENGTH), Z_MINRADIUS, Z_MAXRADIUS);
 
             // Min and max values we need to consider for carving
-            int minX = Mth.floor(caveStartX - xRadius) - chunkPos.x() * 16 - 1;
-            int maxX = Mth.floor(caveStartX + xRadius) - chunkPos.x() * 16 + 1;
+            int minX = Mth.floor(caveStartX - xRadius) - chunkPos.x * 16 - 1;
+            int maxX = Mth.floor(caveStartX + xRadius) - chunkPos.x * 16 + 1;
             int minY = Mth.clamp(Mth.floor(caveStartY - yRadius) - 1, world.getMinY(), world.getMaxY());
             int maxY = Mth.clamp(Mth.floor(caveStartY + yRadius) + 1, world.getMinY(),  world.getMaxY());
-            int minZ = Mth.floor(caveStartZ - zRadius) - chunkPos.z() * 16 - 1;
-            int maxZ = Mth.floor(caveStartZ + zRadius) - chunkPos.z() * 16 + 1;
+            int minZ = Mth.floor(caveStartZ - zRadius) - chunkPos.z * 16 - 1;
+            int maxZ = Mth.floor(caveStartZ + zRadius) - chunkPos.z * 16 + 1;
 
             // Clamp min/max values to ensure the coordinates are chunk-local
             minX = Mth.clamp(minX, 0, 15);
@@ -273,7 +273,7 @@ public class SpiderDungeonBigTunnelPiece extends SpiderDungeonPiece {
             // -- Carve sphere -- //
             for (float x = minX; x <= maxX; x++) {
                 // Get global coordinate
-                int globalX = (int)x + chunkPos.x() * 16;
+                int globalX = (int)x + chunkPos.x * 16;
 
                 // No need to consider blocks outside this chunk
                 if (globalX < chunkPos.getMinBlockX() || globalX > chunkPos.getMaxBlockX()) continue;
@@ -284,7 +284,7 @@ public class SpiderDungeonBigTunnelPiece extends SpiderDungeonPiece {
 
                 for (float z = minZ; z <= maxZ; z++) {
                     // Get global coordinate
-                    int globalZ = (int)z + chunkPos.z() * 16;
+                    int globalZ = (int)z + chunkPos.z * 16;
 
                     // No need to consider blocks outside this chunk
                     if (globalZ < chunkPos.getMinBlockZ() || globalZ > chunkPos.getMaxBlockZ()) continue;

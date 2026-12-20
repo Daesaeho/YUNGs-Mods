@@ -21,6 +21,7 @@ public class BetterDungeonsCommon {
     public static final boolean DEBUG_MODE = false;
 
     public static void init() {
+        LOGGER.info("Initialized YUNGs-Better-Dungeons v1.21.11-Fabric-6.1.2 (build 20261220-183615Z)");
         YungAutoRegister.scanPackageForAnnotations("com.yungnickyoung.minecraft.betterdungeons.module");
         Services.MODULES.loadModules();
 
