@@ -6,20 +6,20 @@ mixin-extras        = "0.5.3"
 reflections         = "0.10.2"
 javassist           = "3.29.2-GA"
 # mc and loaders
-java                = "25"
-minecraft           = "26.1.2"
-fabric-loader       = "0.19.3"
-fabric-api          = "0.155.3+26.1.2"
-neoforge            = "26.1.1.1-beta"
+java                = "21"
+minecraft           = "1.21.11"
+fabric-loader       = "0.20.1"
+fabric-api          = "0.141.7+1.21.11"
+neoforge            = "21.11.48"
 # gradle plugins
 neoforge-moddev     = "2.0.141"
-fabric-loom         = "1.17.20"
+fabric-loom         = "1.16.3"
 curseforgegradle    = "1.1.24"
 minotaur            = "2.10.0"
 # mod deps
-cloth-config-fabric = "26.1.154"
-modmenu-fabric      = "18.0.0-beta.1"
-yungs-api           = "6.1.3"
+cloth-config-fabric = "21.11.169"
+modmenu-fabric      = "17.0.1"
+yungs-api           = "6.1.4"
 # settings plugins
 foojay-resolver     = "1.0.0"
 
@@ -38,7 +38,7 @@ modmenu-fabric = { module = "com.terraformersmc:modmenu", version.ref = "modmenu
 
 [plugins]
 neoforge-moddev = { id = "net.neoforged.moddev", version.ref = "neoforge-moddev" }
-fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }
+fabric-loom = { id = "net.fabricmc.fabric-loom-remap", version.ref = "fabric-loom" }
 curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "curseforgegradle" }
 minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
 foojay-resolver = { id = "org.gradle.toolchains.foojay-resolver-convention", version.ref = "foojay-resolver" }

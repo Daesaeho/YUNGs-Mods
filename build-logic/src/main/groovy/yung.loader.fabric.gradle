@@ -3,7 +3,7 @@ import com.yungnickyoung.build.YungPublishUtils
 
 plugins {
     id 'yung.loader'
-    id 'net.fabricmc.fabric-loom'
+    id 'net.fabricmc.fabric-loom-remap'
     id 'net.darkhax.curseforgegradle'
     id 'com.modrinth.minotaur'
 }
@@ -15,8 +15,9 @@ repositories {
 
 dependencies {
     minecraft YungBuildUtils.getLibrary(project, 'minecraft')
-    implementation YungBuildUtils.getLibrary(project, 'fabric-loader')
-    implementation YungBuildUtils.getLibrary(project, 'fabric-api')
+    mappings loom.officialMojangMappings()
+    modImplementation YungBuildUtils.getLibrary(project, 'fabric-loader')
+    modImplementation YungBuildUtils.getLibrary(project, 'fabric-api')
 
     // Reflections
     def reflections = YungBuildUtils.getLibrary(project, 'reflections')
@@ -27,13 +28,13 @@ dependencies {
     include(javassist)
 
     // ClothConfig
-    implementation YungBuildUtils.getLibrary(project, 'cloth-config-fabric')
+    modImplementation YungBuildUtils.getLibrary(project, 'cloth-config-fabric')
 
     // ModMenu
-    implementation (YungBuildUtils.getLibrary(project, 'modmenu-fabric')) { transitive = false }
+    modImplementation (YungBuildUtils.getLibrary(project, 'modmenu-fabric')) { transitive = false }
 
     if (YungBuildUtils.needsYungsApi(project)) {
-        implementation YungBuildUtils.getYungsApi(project, 'Fabric')
+        modImplementation YungBuildUtils.getYungsApi(project, 'Fabric')
     }
 }
 
@@ -58,17 +59,16 @@ loom {
     }
 }
 
-// Implement mcgradleconventions loader attribute
+// Implement mcgradleconventions loader attribute safely across Loom versions
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
-    configurations.named(variant) {
-        attributes {
-            attribute(loaderAttribute, 'fabric')
-        }
+def targetVariants = ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath']
+configurations.matching { it.name in targetVariants }.configureEach {
+    attributes {
+        attribute(loaderAttribute, 'fabric')
     }
 }
 sourceSets.configureEach {
-    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
         configurations.named(variant) {
             attributes {
                 attribute(loaderAttribute, 'fabric')
